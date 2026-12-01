@@ -7,7 +7,7 @@ if Env.KESTREL_LOADED then
 end
 Env.KESTREL_LOADED = true
 
-local FlowAuthURL = "https://flowauth.net/v1/loaders/4164bdcfeaf2279833797daa6cde11ae.lua"
+local FlowAuthURL = "https://flowauth.net/v1/loaders/522c8c25b06ef3d7f263bd7bc27a836b.lua"
 
 local function Notify(Title, Text, Duration)
     pcall(function()
@@ -19,21 +19,11 @@ local function Notify(Title, Text, Duration)
     end)
 end
 
-local function CopyUnexpectedError(Error)
-    Env.KESTREL_LOADED = false
-    local Raw = "[Kestrel Hub Loader Error] " .. tostring(Error)
-    local Copied = false
-
+local function CopyText(Str)
     if type(setclipboard) == "function" then
-        Copied = pcall(setclipboard, Raw)
+        return pcall(setclipboard, Str)
     end
-
-    warn(Raw)
-    Notify(
-        "Kestrel Hub - Load Failed",
-        (Copied and "Error copied to clipboard:\n" or "") .. tostring(Error),
-        8
-    )
+    return false
 end
 
 local function FetchSource(Url)
@@ -62,5 +52,13 @@ local Success, Err = pcall(function()
 end)
 
 if not Success then
-    CopyUnexpectedError(Err)
+    Env.KESTREL_LOADED = false
+    local Raw = "[Kestrel Hub Loader Error] " .. tostring(Err)
+    local Copied = CopyText(Raw)
+    warn(Raw)
+    Notify(
+        "Kestrel Hub - Load Failed",
+        (Copied and "Error copied to clipboard:\n" or "") .. tostring(Err),
+        8
+    )
 end
