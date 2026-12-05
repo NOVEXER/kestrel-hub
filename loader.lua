@@ -36,14 +36,19 @@ local SupportedUniverses = {
 }
 
 if not SupportedUniverses[game.GameId] then
+	local placeName = "Unknown Place"
+	pcall(function()
+		local info = game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
+		if info and info.Name then placeName = info.Name end
+	end)
 	Notify(
 		"Kestrel Hub - Unsupported Game",
-		"This game is not supported by Kestrel Hub.",
+		placeName .. " (PlaceId: " .. tostring(game.PlaceId) .. " | Universe: " .. tostring(game.GameId) .. ") is not supported.",
 		6
 	)
 	task.wait(1.2)
 	pcall(function()
-		LocalPlayer:Kick("Kestrel Hub: Unsupported game (" .. tostring(game.PlaceId) .. "). Check our listings for supported games.")
+		LocalPlayer:Kick("Kestrel Hub: Unsupported game â€” " .. placeName .. " (PlaceId: " .. tostring(game.PlaceId) .. ", Universe: " .. tostring(game.GameId) .. "). Check our listings for supported games.")
 	end)
 	return
 end
