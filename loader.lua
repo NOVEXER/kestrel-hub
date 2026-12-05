@@ -2,6 +2,8 @@ repeat task.wait() until game:IsLoaded()
 
 local Env = (getgenv and getgenv()) or _G
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 
 local LoadToken = (HttpService and HttpService:GenerateGUID(false)) or tostring(os.clock())
 Env.KestrelLoaderToken = LoadToken
@@ -10,11 +12,12 @@ Env.KESTREL_LOADED = nil
 if type(Env.KestrelSnipeCleanup) == "function" then
 	pcall(Env.KestrelSnipeCleanup)
 end
+if type(Env.KestrelThrowEggCleanup) == "function" then
+	pcall(Env.KestrelThrowEggCleanup)
+end
 if type(Env.KestrelCleanup) == "function" then
 	pcall(Env.KestrelCleanup)
 end
-
-local FlowAuthURL = "https://flowauth.net/v1/loaders/522c8c25b06ef3d7f263bd7bc27a836b.lua"
 
 local function Notify(Title, Text, Duration)
 	pcall(function()
@@ -25,6 +28,27 @@ local function Notify(Title, Text, Duration)
 		})
 	end)
 end
+
+local SupportedUniverses = {
+	[7326934954] = "99 Nights in the Forest",
+	[10776692342] = "Snipe For Animals",
+	[10775691788] = "Throw An Egg Into Space",
+}
+
+if not SupportedUniverses[game.GameId] then
+	Notify(
+		"Kestrel Hub - Unsupported Game",
+		"This game is not supported. Supported: 99 Nights, Snipe For Animals, Throw An Egg Into Space.",
+		6
+	)
+	task.wait(1.2)
+	pcall(function()
+		LocalPlayer:Kick("Kestrel Hub: Unsupported game (" .. tostring(game.PlaceId) .. "). Supported games: 99 Nights in the Forest, Snipe For Animals, Throw An Egg Into Space.")
+	end)
+	return
+end
+
+local FlowAuthURL = "https://flowauth.net/v1/loaders/522c8c25b06ef3d7f263bd7bc27a836b.lua"
 
 local function CopyText(Str)
 	if type(setclipboard) == "function" then
