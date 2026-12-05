@@ -38,12 +38,12 @@ local SupportedUniverses = {
 if not SupportedUniverses[game.GameId] then
 	Notify(
 		"Kestrel Hub - Unsupported Game",
-		"This game is not supported. Supported: 99 Nights, Snipe For Animals, Throw An Egg Into Space.",
+		"This game is not supported by Kestrel Hub.",
 		6
 	)
 	task.wait(1.2)
 	pcall(function()
-		LocalPlayer:Kick("Kestrel Hub: Unsupported game (" .. tostring(game.PlaceId) .. "). Supported games: 99 Nights in the Forest, Snipe For Animals, Throw An Egg Into Space.")
+		LocalPlayer:Kick("Kestrel Hub: Unsupported game (" .. tostring(game.PlaceId) .. "). Check our listings for supported games.")
 	end)
 	return
 end
